@@ -1,0 +1,198 @@
+/* footer */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+.footer {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.footer .footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3.5rem;
+  padding: 60px;
+}
+.footer-row .footer-col h4 {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+.footer-col .links {
+  margin-top: 20px;
+}
+.footer-col .links li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+.footer-col .links li a {
+  text-decoration: none;
+  color: #bfbfbf;
+}
+.footer-col .links li a:hover {
+  color: #fff;
+}
+.footer-col p {
+  margin: 20px 0;
+  color: #bfbfbf;
+  max-width: 300px;
+}
+.footer-col form {
+  display: flex;
+  gap: 5px;
+}
+.footer-col input {
+  height: 40px;
+  border-radius: 6px;
+  background: none;
+  width: 100%;
+  outline: none;
+  border: 1px solid #7489C6 ;
+  caret-color: #fff;
+  color: #fff;
+  padding-left: 10px;
+}
+.footer-col input::placeholder {
+  color: #ccc;
+}
+ .footer-col form button {
+  background: #fff;
+  outline: none;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+.footer-col form button:hover {
+  background: #cecccc;
+}
+.footer-col .icons {
+  display: flex;
+  margin-top: 30px;
+  gap: 30px;
+  cursor: pointer;
+}
+.footer-col .icons i {
+  color: #afb6c7;
+}
+.footer-col .icons i:hover  {
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .footer {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+  }
+  .footer .footer-row {
+    padding: 20px;
+    gap: 1rem;
+  }
+  .footer-col form {
+    display: block;
+  }
+  .footer-col form :where(input, button) {
+    width: 100%;
+  }
+  .footer-col form button {
+    margin: 10px 0 0 0;
+  }
+}
+    .card {
+      width: fit-content;
+      height: fit-content;
+      background-color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 25px;
+      gap: 20px;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.055);
+        display: flex;          /* aligns children in a row */
+  flex-direction: row;    /* ensures horizontal layout */
+  justify-content: center; /* optional: centers them */
+  gap: 10px;              /* spacing between icons */
+  margin-left: 900px;
+  margin-top: -100px;
+}
+
+    
+
+    /* for all social containers*/
+    .socialContainer {
+      width: 52px;
+      height: 52px;
+      background-color: rgb(44, 44, 44);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition-duration: .3s;
+     
+
+    }
+
+    /* instagram*/
+    .containerOne:hover {
+      background-color: #d62976;
+      transition-duration: .3s;
+    }
+
+    /* twitter*/
+    .containerTwo:hover {
+      background-color: #00acee;
+      transition-duration: .3s;
+    }
+
+    /* linkdin*/
+    .containerThree:hover {
+      background-color: #0072b1;
+      transition-duration: .3s;
+    }
+
+    /* Whatsapp*/
+    .containerFour:hover {
+      background-color: #128C7E;
+      transition-duration: .3s;
+    }
+
+    .socialContainer:active {
+      transform: scale(0.9);
+      transition-duration: .3s;
+    }
+
+    .socialSvg {
+      width: 17px;
+    }
+
+    .socialSvg path {
+      fill: rgb(255, 255, 255);
+    }
+
+    .socialContainer:hover .socialSvg {
+      animation: slide-in-top 0.3s both;
+    }
+
+    @keyframes slide-in-top {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }

@@ -1,0 +1,256 @@
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Sweet Treats Bakery</title>
+   <link rel="stylesheet" href="./categories.css">
+   <link rel="stylesheet" href="./footer.css">
+   <link rel="stylesheet" href="./style.css">
+   <link rel="stylesheet" href="nav.css">
+   <link rel="stylesheet" href="./ing.css">
+   <link rel="stylesheet" href="ing btn.css">
+</head>
+<body>
+
+
+
+  <!-- navbar -->
+  <nav>
+    <!-- Logo with hover -->
+    <!-- <div class="logo-container">
+      <img src="LOGO-removebg-preview.png" alt="healing box logo" class="logo">
+      <img src="LOGO-removebg-preview.png" alt="Zoomed Logo" class="logo-popup">
+   
+       Healing<span style="color: #8ac6d1;">Box</span> -->
+    <h1 class="text-2xl font-bold text-white" style="color: white;">
+      <span style="color: orange;">Q</span>uickSnacks
+
+    </h1>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./index.html">HOME</a>
+        <!-- <div class="dropdown">
+          <a href="aboutus.html">ABOUT US</a>
+          <a href="products.html">WHAT'S INSIDE THE BOX</a>
+          <a href="supportjourney.html">SUPPORT JOURNEY</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="#">CATEGORIES</a>
+        <div class="dropdown">
+          <a href="healthysnacks.html">HEALTHY SNACKS</a>
+
+          <a href="./snacksforkids.html">SNACKS FOR KIDS</a>
+          <a href="easyonstomach.html">EASY ON STOMACH</a>
+          <a href="Smoothies.html">SMOOTHIES</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="Review.html">REVIEWS</a>
+        <!-- <div class="dropdown">
+          <a href="contactus.html">CONTACT</a>
+          <a href="FAQS.html">FAQ'S</a>
+          <a href="blog.html">BLOGS</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="About_us.html">ABOUT US</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./GALLERY012.HTML">GALLERY</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./contact.html">CONTACT</a>
+
+      </li>
+
+
+    </ul>
+
+    <!-- Right icons -->
+    <div class="right-icons">
+      <a href="cart.html"><img src="https://cdn-icons-png.flaticon.com/128/1170/1170678.png" alt="Cart" /></a>
+      <a href="login.html"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077063.png" alt="Login" /></a>
+    </div>
+  </nav>
+  <script>
+    // Hamburger toggle
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Current page underline
+    const currentPath = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll(".nav-links a, .dropdown a");
+
+    links.forEach(link => {
+      const linkPath = link.getAttribute("href");
+
+      if (linkPath === currentPath) {
+        link.classList.add("active");
+
+        // Agar dropdown ke andar hai to parent nav-item bhi highlight karo
+        const parentItem = link.closest(".nav-item");
+        if (parentItem) {
+          parentItem.querySelector("a").classList.add("active");
+        }
+      }
+
+      // Mobile: click karne ke baad menu close ho jaye
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    // Mobile dropdown toggle
+    function toggleDropdown(item) {
+      if (window.innerWidth <= 768) {
+        item.classList.toggle("open");
+      }
+    }
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+  </script>
+    <style>
+    @media (max-width: 768px) {
+      .container {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-image img {
+        width: 100%;
+        border-radius: 10px;
+      }
+    }
+  </style>
+
+  <!-- Header -->
+  <div class="header" style="background-image: url(./assests/img2/banner9.jpg);">
+    <h2 style="color: black; ; padding: 10px; border-radius: 5px;font-size: 2.75rem;font-weight: 700;">French Toast</h2>
+  </div>
+
+  <!-- Main Product Section -->
+  <div class="container">
+    <!-- Product Image -->
+    <div class="product-image">
+      <img src="./assests/img2/toast.jpg" alt="Pineapple Juice">
+      <div class="thumbnails">
+        <!-- <img src="https://i.ibb.co/JRF3jmK/pineapple-juice.jpg" alt="thumb1">
+        <img src="https://i.ibb.co/JRF3jmK/pineapple-juice.jpg" alt="thumb2"> -->
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="product-details">
+      <h1>French Toast</h1>
+      <div class="stars">⭐⭐⭐☆☆ <span style="font-size: 13px;">1 review</span></div>
+      <div class="price">$3.50</div>
+      <p class="desc" style="font-size: medium; font-weight: bold;">
+       ingredients
+      <ul>
+      <li>Bread (thick slices, preferably brioche or challah) – 4 slices</li>
+      <li>Eggs – 2 large</li>
+      <li>Milk or cream – ½ cup</li>
+      <li>Sugar or honey – 1 tablespoon (for sweetness)</li>
+      <li>Cinnamon – ½ teaspoon (warm flavor)</li>
+      <li>Vanilla extract – 1 teaspoon (enhanced aroma)</li>
+    </ul>
+      
+      </p>
+
+      <!-- <label>Flavour</label>
+      <select>
+        <option>Banana</option>
+        <option>Mango</option>
+        <option>Strawberry</option>
+      </select>
+
+      <label>Form</label>
+      <select>
+        <option>Liquid</option>
+        <option>Powder</option>
+      </select>
+
+      <label>Volume</label>
+      <select>
+        <option>500ml</option>
+        <option>1L</option>
+      </select> -->
+
+      <div class="quantity">
+        <label>Quantity:</label>
+        <input type="number" value="1" min="1">
+      </div>
+
+      <div class="button-group">
+          <button class="btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+
+      <p class="delivery">🚚 Estimated delivery: Jan 23 - Jan 26</p>
+    </div>
+  </div>
+  <!-- Footer -->
+  <section class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <h2 style="color: white;"><span style="color: orange;">Q</span>uickSnacks</h2>
+        <p style="color: white;">QuickSnacks – Tasty bites for kids, wholesome treats for adults.
+One brand, snacks for every age and every craving.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="About_us.html">About Us</a></li>
+          <li><a href="Review.html">Reviews</a></li>
+          <li><a href="./GALLERY012.HTML">Gallery</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="links">
+          <li><a href="healthysnacks.html">Healthy Snacks</a></li>
+          <li><a href="./snacksforkids.html">Snacks For Kids</a></li>
+          <li><a href="easyonstomach.html">Easy On Stomach</a></li>
+          <li><a href="Smoothies.html">Smoothies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul class="links">
+          <li><a href="#">📞+92 0314 022 4242</a></li>
+          <li><a href="#">📧Quicksnacks@service.com</a></li>
+          <li><a href="#">📍Liaqtabad 2 number</a></li>
+        </ul>
+      </div>
+
+
+
+    </div>
+    </div>
+  </section>
+
+</body>
+
+</html>

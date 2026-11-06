@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Sweet Treats Bakery</title>
+  <link rel="stylesheet" href="./assests/categories.css">
+  <link rel="stylesheet" href="./assests/style.css">
+  <link rel="stylesheet" href="./nav.css">
+  <link rel="stylesheet" href="./footer.css">
+
+</head>
+
+<body>
+  <style>
+    @media (max-width: 1000px) {
+      .contact-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-info-item {
+        margin-bottom: 2.5rem;
+        background: #fff8f0;
+        border-radius: 10px;
+        border-left: 4px solid #ffd700;
+      }
+    }
+  </style>
+  <!-- navbar -->
+  <nav>
+    <!-- Logo with hover -->
+    <!-- <div class="logo-container">
+      <img src="LOGO-removebg-preview.png" alt="healing box logo" class="logo">
+      <img src="LOGO-removebg-preview.png" alt="Zoomed Logo" class="logo-popup">
+   
+       Healing<span style="color: #8ac6d1;">Box</span> -->
+    <h1 class="text-2xl font-bold text-white" style="color: white;">
+      <span style="color: orange;">Q</span>uickSnacks
+
+    </h1>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./index.html">HOME</a>
+        <!-- <div class="dropdown">
+          <a href="aboutus.html">ABOUT US</a>
+          <a href="products.html">WHAT'S INSIDE THE BOX</a>
+          <a href="supportjourney.html">SUPPORT JOURNEY</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="#">CATEGORIES</a>
+        <div class="dropdown">
+          <a href="healthysnacks.html">HEALTHY SNACKS</a>
+
+          <a href="./snacksforkids.html">SNACKS FOR KIDS</a>
+          <a href="easyonstomach.html">EASY ON STOMACH</a>
+          <a href="Smoothies.html">SMOOTHIES</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./Review.html">REVIEWS</a>
+        <!-- <div class="dropdown">
+          <a href="contactus.html">CONTACT</a>
+          <a href="FAQS.html">FAQ'S</a>
+          <a href="blog.html">BLOGS</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./About_us.html">ABOUT US</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./GALLERY012.HTML">GALLERY</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./contact.html">CONTACT</a>
+
+      </li>
+
+
+    </ul>
+
+    <!-- Right icons -->
+    <div class="right-icons">
+      <a href="cart.html"><img src="https://cdn-icons-png.flaticon.com/128/1170/1170678.png" alt="Cart" /></a>
+      <a href="login.html"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077063.png" alt="Login" /></a>
+    </div>
+  </nav>
+  <script>
+    // Hamburger toggle
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Current page underline
+    const currentPath = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll(".nav-links a, .dropdown a");
+
+    links.forEach(link => {
+      const linkPath = link.getAttribute("href");
+
+      if (linkPath === currentPath) {
+        link.classList.add("active");
+
+        // Agar dropdown ke andar hai to parent nav-item bhi highlight karo
+        const parentItem = link.closest(".nav-item");
+        if (parentItem) {
+          parentItem.querySelector("a").classList.add("active");
+        }
+      }
+
+      // Mobile: click karne ke baad menu close ho jaye
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    // Mobile dropdown toggle
+    function toggleDropdown(item) {
+      if (window.innerWidth <= 768) {
+        item.classList.toggle("open");
+      }
+    }
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+  </script>
+
+
+
+
+  <!-- Page Header -->
+  <section class="page-header" style="background-image: url(./assests/images/contactbanner.png);">
+    <div class="container">
+      <h1 style=" font-size: 2.75rem;
+    font-weight: 700; text-shadow: 0 2px 10px orange;">Contact Us</h1>
+      <p style="color: white;">We'd love to hear from you! Get in touch with any questions or special orders.</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="contact-content">
+    <div class="container">
+      <div class="contact-wrapper">
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+          <h2 style="margin-left: 170px;">For Any Query</h2>
+          <form class="contact-form">
+            <div class="form-group">
+              <label for="name">First Name *</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="name">Last Name *</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="subject">Country</label>
+              <select id="subject" name="subject">
+                <option value="general">Pakistan</option>
+                <option value="order">USA</option>
+                <option value="catering">Uae</option>
+                <option value="feedback">United Kingdom</option>
+                <option value="other">Australia</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subject">City</label>
+              <select id="subject" name="subject">
+                <option value="general">Karachi</option>
+                <option value="order">Lahore</option>
+                <option value="catering">Islamabad</option>
+                <option value="feedback">Rawalpindi</option>
+                <option value="other">Faisalabad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject">
+                <option value="general">General Inquiry</option>
+                <option value="order">Special Order</option>
+                <option value="catering">Catering Request</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="6" required
+                placeholder="Tell us how we can help you..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info-section">
+          <h2>Visit Our Bakery</h2>
+
+
+
+          <div class="contact-info-item">
+            <h3>📞 Phone</h3>
+            <p>(555) 123-CAKE<br>
+              (555) 123-2253</p>
+          </div>
+
+          <div class="contact-info-item">
+            <h3>✉️ Email</h3>
+            <p>hello@sweettreats.com<br>
+              orders@sweettreats.com</p>
+          </div>
+
+          <div class="contact-info-item">
+            <h3>🕒 Hours</h3>
+            <div class="hours-list">
+              <p><strong>Monday - Friday:</strong><br>6:00 AM - 8:00 PM</p>
+              <p><strong>Saturday:</strong><br>7:00 AM - 9:00 PM</p>
+              <p><strong>Sunday:</strong><br>8:00 AM - 6:00 PM</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <h3>🎂 Special Orders</h3>
+            <p>For custom cakes and large orders, please call us at least 48 hours in advance. We're happy to
+              accommodate special dietary requirements and custom designs!</p>
+          </div>
+          <div class="contact-info-item">
+            <h3>📍 Address</h3>
+            <p>123 Baker Street<br>
+              Sweet City, SC 12345</p>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14471.857178078842!2d67.05913029999999!3d24.93328625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1756741191714!5m2!1sen!2s"
+              width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <h2 style="color: white;"><span style="color: orange;">Q</span>uickSnacks</h2>
+        <p style="color: white;">QuickSnacks – Tasty bites for kids, wholesome treats for adults.
+          One brand, snacks for every age and every craving.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="About_us.html">About Us</a></li>
+          <li><a href="Review.html">Reviews</a></li>
+          <li><a href="./GALLERY012.HTML">Gallery</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="links">
+          <li><a href="healthysnacks.html">Healthy Snacks</a></li>
+          <li><a href="./snacksforkids.html">Snacks For Kids</a></li>
+          <li><a href="easyonstomach.html">Easy On Stomach</a></li>
+          <li><a href="Smoothies.html">Smoothies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul class="links">
+          <li><a href="#">📞+92 0314 022 4242</a></li>
+          <li><a href="#">📧Quicksnacks@service.com</a></li>
+          <li><a href="#">📍Liaqtabad 2 number</a></li>
+        </ul>
+      </div>
+      <!-- <form action="#">
+            <input type="text" placeholder="Your email" required>
+            <button type="submit">SUBSCRIBE</button>
+          </form> -->
+      <!-- From Uiverse.io by vinodjangid07 -->
+
+
+    </div>
+    </div>
+  </section>
+
+
+</body>
+
+</html>

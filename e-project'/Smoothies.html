@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Sweet Treats Bakery</title>
+  <!-- <link rel="stylesheet" href="./Assets/Style.css"> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="./assests/smoothies.css">
+</head>
+<body>
+    <!-- navbar -->
+  <nav>
+    <!-- Logo with hover -->
+    <!-- <div class="logo-container">
+      <img src="LOGO-removebg-preview.png" alt="healing box logo" class="logo">
+      <img src="LOGO-removebg-preview.png" alt="Zoomed Logo" class="logo-popup">
+   
+       Healing<span style="color: #8ac6d1;">Box</span> -->
+    <h1 class="text-2xl font-bold text-white" style="color: white;">
+      <span style="color: orange;">Q</span>uickSnacks
+
+    </h1>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./index.html">HOME</a>
+        <!-- <div class="dropdown">
+          <a href="aboutus.html">ABOUT US</a>
+          <a href="products.html">WHAT'S INSIDE THE BOX</a>
+          <a href="supportjourney.html">SUPPORT JOURNEY</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+          <a href="#">CATEGORIES</a>
+        <div class="dropdown">
+          <a href="healthysnacks.html">HEALTHY SNACKS</a>
+
+          <a href="./snacksforkids.html">SNACKS FOR KIDS</a>
+          <a href="easyonstomach.html">EASY ON STOMACH</a>
+          <a href="Smoothies.html">SMOOTHIES</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./Review.html">REVIEWS</a>
+        <!-- <div class="dropdown">
+          <a href="contactus.html">CONTACT</a>
+          <a href="FAQS.html">FAQ'S</a>
+          <a href="blog.html">BLOGS</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./About_us.html">ABOUT US</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./GALLERY012.HTML">GALLERY</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./contact.html">CONTACT</a>
+
+      </li>
+
+
+    </ul>
+
+    <!-- Right icons -->
+    <div class="right-icons">
+      <a href="cart.html"><img src="https://cdn-icons-png.flaticon.com/128/1170/1170678.png" alt="Cart" /></a>
+      <a href="login.html"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077063.png" alt="Login" /></a>
+    </div>
+  </nav>
+  <script>
+    // Hamburger toggle
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Current page underline
+    const currentPath = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll(".nav-links a, .dropdown a");
+
+    links.forEach(link => {
+      const linkPath = link.getAttribute("href");
+
+      if (linkPath === currentPath) {
+        link.classList.add("active");
+
+        // Agar dropdown ke andar hai to parent nav-item bhi highlight karo
+        const parentItem = link.closest(".nav-item");
+        if (parentItem) {
+          parentItem.querySelector("a").classList.add("active");
+        }
+      }
+
+      // Mobile: click karne ke baad menu close ho jaye
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    // Mobile dropdown toggle
+    function toggleDropdown(item) {
+      if (window.innerWidth <= 768) {
+        item.classList.toggle("open");
+      }
+    }
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+  </script>
+    <style>
+    @media (max-width: 768px) {
+      .container {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-image img {
+        width: 100%;
+        border-radius: 10px;
+      }
+    }
+  </style>
+  <!-- Page Header -->
+<section class="page-header" style="background: url(./assests/images/banner1.0.jpg)no-repeat center center/cover; height: 250px;">
+    <div class="container">
+      <h2 style="color: rgb(0, 0, 0); font-size: 70px ; padding: 10px; border-radius: 5px;  font-size: 2.75rem;
+    font-weight: 700;     text-shadow: 0 2px 10px orange;">Smoothies</h2>
+    <p style="color: whitesmoke;">Refreshing smoothies packed with energy, health, and flavor.</p>
+    </div>
+  </section>
+
+
+
+   <section class="menu-content">
+  <div class="container">
+    <h2 style="color: black; ; padding: 10px; border-radius: 5px;font-size: 2.75rem;font-weight: 700;"></h2>
+  <div class="menu-grid">
+
+        <div class="menu-item">
+          <img src="./assests/images/mango-smoothie-9.jpg" alt="Mango Magic Smoothie">
+          <div class="item-info">
+            <h3>Mango Magic Smoothie</h3>
+            <p class="price">$6.00</p>
+            <p class="description">
+              Mango, pineapple, coconut milk, and a splash of lime for a taste of the islands.
+            </p>
+            <a href="./Mango Magic Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./assests/images/EWL-raspberry-peach-chia-seed-smoothie-beauty-505_preview_maxWidth_4000_maxHeight_4000_ppi_300_quality_100-35e629119dba4597bc1013930ec4559c.jpg" alt="Tropical Paradise Smoothie">
+          <div class="item-info">
+            <h3>Tropical Paradise Smoothie</h3>
+            <p class="price">$6.75</p>
+            <p class="description">
+              A classic combo of strawberries, blueberries, and bananas with almond milk and a drizzle of honey.
+            </p>
+            <a href="./Tropical Paradise Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./assests/images/avacadosmoothie.jpg" alt="Avocado Green Dream Smoothie">
+          <div class="item-info">
+            <h3>Avocado Green Dream Smoothie</h3>
+            <p class="price">$7.25</p>
+            <p class="description">
+              Creamy avocado blended with spinach, green apple, and coconut water for a nutrient-packed boost.
+            </p>
+            <a href="./Avocado Green Dream Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./Assests/Images/Chocolate.jpg" alt="Chocolate Peanut Butter Delight Smoothie">
+          <div class="item-info">
+            <h3>Chocolate Peanut Butter Delight Smoothie</h3>
+            <p class="price">$7.50</p>
+            <p class="description">
+              Rich cocoa, peanut butter, banana, and oat milk—like a healthy dessert.
+            </p>
+            <a href="./Chocolate Peanut Butter Delight Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./Assests/Images/orange-juice-recipe.jpg" alt="Citrus Ginger Zing Smoothie">
+          <div class="item-info">
+            <h3>Citrus Ginger Zing Smoothie</h3>
+            <p class="price">$6.25</p>
+            <p class="description">
+              Orange, lemon, and fresh ginger blended with carrot juice for a refreshing kick.
+            </p>
+            <a href="./Citrus Ginger Zing Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./Assests/Images/strawkiwi1.jpg" alt="Strawberry Kiwi Cooler Smoothie">
+          <div class="item-info">
+            <h3>Strawberry Kiwi Cooler Smoothie</h3>
+            <p class="price">$6.50</p>
+            <p class="description">
+              Strawberries and kiwi mixed with Greek yogurt and a hint of mint.
+            </p>
+            <a href="./Strawberry Kiwi Cooler Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./Assests/Images/1220-smoothie-blueberry-lede.webp" alt="Blueberry Power Punch Smoothie">
+          <div class="item-info">
+            <h3>Blueberry Power Punch Smoothie</h3>
+            <p class="price">$7.00</p>
+            <p class="description">
+              Blueberries, banana, spinach, and chia seeds blended into a superfood smoothie.
+            </p>
+            <a href="./Blueberry Power Punch Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./Assests/Images/MSL-341010-Banana-Oat-Smoothie-horiz-0823-591a49e1b92e41e0bd0bed953368b650.jpg" alt="Pina Colada Smoothie">
+          <div class="item-info">
+            <h3>Pina Colada Smoothie</h3>
+            <p class="price">$6.75</p>
+            <p class="description">
+              Pineapple, coconut milk, and banana blended for a creamy, tropical treat.
+            </p>
+            <a href="./Pina Colada Smoothie Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <img src="./Assests/Images/pineapple-banana-smoothie-1.jpeg" alt="Pineapple Chill Smoothie">
+          <div class="item-info">
+            <h3>Pineapple Chill Smoothie</h3>
+            <p class="price">$6.75</p>
+            <p class="description">
+              Tropical pineapple meets creamy coconut milk and banana for the ultimate summer smoothie.
+            </p>
+            <a href="./Pineapple Chill Smoothie.html" class="desc-button">View Details</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+ <!-- Footer -->
+  <section class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <h2 style="color: white;"><span style="color: orange;">Q</span>uickSnacks</h2>
+        <p style="color: white;">QuickSnacks – Tasty bites for kids, wholesome treats for adults.
+One brand, snacks for every age and every craving.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="About_us.html">About Us</a></li>
+          <li><a href="Review.html">Reviews</a></li>
+          <li><a href="./GALLERY012.HTML">Gallery</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="links">
+          <li><a href="healthysnacks.html">Healthy Snacks</a></li>
+          <li><a href="./snacksforkids.html">Snacks For Kids</a></li>
+          <li><a href="easyonstomach.html">Easy On Stomach</a></li>
+          <li><a href="Smoothies.html">Smoothies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul class="links">
+          <li><a href="#">📞+92 0314 022 4242</a></li>
+          <li><a href="#">📧Quicksnacks@service.com</a></li>
+          <li><a href="#">📍Liaqtabad 2 number</a></li>
+        </ul>
+      </div>
+
+
+
+    </div>
+    </div>
+  </section>
+
+    </body>
+</html>

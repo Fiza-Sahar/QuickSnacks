@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - QuickSnacks</title>
+  <link rel="stylesheet" href="./assests/style.css">
+  <link rel="stylesheet" href="./footer.css">
+  <link rel="stylesheet" href="./nav.css">
+</head>
+<body>
+    <!-- navbar -->
+  <nav>
+    <!-- Logo with hover -->
+    <!-- <div class="logo-container">
+      <img src="LOGO-removebg-preview.png" alt="healing box logo" class="logo">
+      <img src="LOGO-removebg-preview.png" alt="Zoomed Logo" class="logo-popup">
+   
+       Healing<span style="color: #8ac6d1;">Box</span> -->
+    <h1 class="text-2xl font-bold text-white" style="color: white;">
+      <span style="color: orange;">Q</span>uickSnacks
+
+    </h1>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./index.html">HOME</a>
+        <!-- <div class="dropdown">
+          <a href="aboutus.html">ABOUT US</a>
+          <a href="products.html">WHAT'S INSIDE THE BOX</a>
+          <a href="supportjourney.html">SUPPORT JOURNEY</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="#">CATEGORIES</a>
+        <div class="dropdown">
+          <a href="healthysnacks.html">HEALTHY SNACKS</a>
+
+          <a href="./snacksforkids.html">SNACKS FOR KIDS</a>
+          <a href="easyonstomach.html">EASY ON STOMACH</a>
+          <a href="Smoothies.html">SMOOTHIES</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./Review.html">REVIEWS</a>
+        <!-- <div class="dropdown">
+          <a href="contactus.html">CONTACT</a>
+          <a href="FAQS.html">FAQ'S</a>
+          <a href="blog.html">BLOGS</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./About_us.html">ABOUT US</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./GALLERY012.HTML">GALLERY</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./contact.html">CONTACT</a>
+
+      </li>
+
+
+    </ul>
+
+    <!-- Right icons -->
+    <div class="right-icons">
+      <a href="cart.html"><img src="https://cdn-icons-png.flaticon.com/128/1170/1170678.png" alt="Cart" /></a>
+      <a href="login.html"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077063.png" alt="Login" /></a>
+    </div>
+  </nav>
+  <script>
+    // Hamburger toggle
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Current page underline
+    const currentPath = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll(".nav-links a, .dropdown a");
+
+    links.forEach(link => {
+      const linkPath = link.getAttribute("href");
+
+      if (linkPath === currentPath) {
+        link.classList.add("active");
+
+        // Agar dropdown ke andar hai to parent nav-item bhi highlight karo
+        const parentItem = link.closest(".nav-item");
+        if (parentItem) {
+          parentItem.querySelector("a").classList.add("active");
+        }
+      }
+
+      // Mobile: click karne ke baad menu close ho jaye
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    // Mobile dropdown toggle
+    function toggleDropdown(item) {
+      if (window.innerWidth <= 768) {
+        item.classList.toggle("open");
+      }
+    }
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+  </script>
+
+
+
+
+
+  <!-- about us -->
+   <!-- Page Header -->
+<section class="page-header" style="background: url(./assests/images/aboutusbanner.jpg)no-repeat center center/cover; height: 250px;">
+    <div class="container">
+      <h2 style="color: rgb(0, 0, 0); font-size: 70px ; padding: 10px; border-radius: 5px;  font-size: 2.75rem;
+    font-weight: 700;     text-shadow: 0 2px 10px orange;">About us</h2>
+      <p style="color: whitesmoke;">Since 1999, nourishing lives with wholesome choices.</p>
+    </div>
+  </section>
+
+   <div class="our-story" style="background: url(./assests/images/aboutus.jpg);">
+  <div class="story-text" >
+    <h2>Our Story</h2>
+    <p style="font-weight: bold;">QuickSnacks was born from a simple frustration: finding healthy snacks that actually taste good and don’t take hours to prepare. As busy professionals and parents, we found ourselves constantly reaching for processed snacks that left us feeling sluggish and unsatisfied.</p>
+    <p style="font-weight: bold;">In 2023, we decided to change that. We started experimenting with simple, wholesome ingredients that could be transformed into delicious snacks in under 30 minutes. What began as personal recipe testing quickly grew into a collection of over 150 tested and approved recipes.</p>
+    <p style="font-weight: bold;">Today, QuickSnacks serves a community of over 50,000 health-conscious snackers who believe that eating well shouldn’t be complicated or time-consuming.</p>
+  </div>
+ 
+</div>
+
+<div class="our-mission">
+  <h2>Our Mission</h2>
+  <div class="mission-items">
+    <div class="mission-item">
+      <h3>Health First</h3>
+      <p>Every recipe is packed with nutrient-rich, wholesome ingredients.</p>
+    </div>
+    <div class="mission-item">
+      <h3>Quick & Simple</h3>
+      <p>Recipes you can make in under 30 minutes, perfect for busy lifestyles.</p>
+    </div>
+    <div class="mission-item">
+      <h3>Family Friendly</h3>
+      <p>Fun and tasty snacks that everyone in the family can enjoy.</p>
+    </div>
+    <div class="mission-item">
+      <h3>Sustainable</h3>
+      <p>We focus on using fresh, local ingredients and eco-friendly practices.</p>
+    </div>
+  </div>
+</div>
+
+<div class="meet-team">
+  <h2>Meet Our Team</h2>
+  <div class="team-members">
+    <div class="team-member">
+    <img src="./assests/images/team2.jpg" alt="Sarah Johnson" />
+      <h4>Sarah Johnson</h4>
+      <p>Founder & Recipe Developer - Certified nutritionist with 10 years of experience. Sarah specializes in creating healthy recipes that are easy to prepare and taste great.</p>
+    </div>
+    <div class="team-member">
+      <img src="./assests/images/team1.jfif" alt="Mike Chen" />
+      <h4>Mike Chen</h4>
+      <p>Head of Recipe Testing - Professional chef and culinary expert with a passion for wholesome, tasty meals and snacks.</p>
+    </div>
+    <div class="team-member">
+      <img src="./assests/images/team3.jpeg" alt="Lisa Thompson" />
+      <h4>Lisa Thompson</h4>
+      <p>Community Manager - Works closely with our community to ensure everyone feels supported and valued.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+
+    <div class="our-values">
+      <h2>Our Values</h2>
+      <div class="values-list">
+        <div class="value-item">
+          <h3>Transparency</h3>
+          <p>We believe in complete transparency about ingredients, nutrition information, and preparation methods. No hidden additives or misleading claims.</p>
+        </div>
+        <div class="value-item">
+          <h3>Community</h3>
+          <p>Our mission is shaped by connections with our readers, snackers, and contributors who inspire and support us collectively.</p>
+        </div>
+        <div class="value-item">
+          <h3>Accessibility</h3>
+          <p>Healthy recipes need to be affordable, inclusive, regardless of dietary restrictions or cooking experience level.</p>
+        </div>
+        <div class="value-item">
+          <h3>Innovation</h3>
+          <p>We continually experiment with new ingredients and techniques so you can enjoy exciting recipes that break the mold.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <h2 style="color: white;"><span style="color: orange;">Q</span>uickSnacks</h2>
+        <p style="color: white;">QuickSnacks – Tasty bites for kids, wholesome treats for adults.
+One brand, snacks for every age and every craving.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="About_us.html">About Us</a></li>
+          <li><a href="Review.html">Reviews</a></li>
+          <li><a href="./GALLERY012.HTML">Gallery</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="links">
+          <li><a href="healthysnacks.html">Healthy Snacks</a></li>
+          <li><a href="./snacksforkids.html">Snacks For Kids</a></li>
+          <li><a href="easyonstomach.html">Easy On Stomach</a></li>
+          <li><a href="Smoothies.html">Smoothies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul class="links">
+          <li><a href="#">📞+92 0314 022 4242</a></li>
+          <li><a href="#">📧Quicksnacks@service.com</a></li>
+          <li><a href="#">📍Liaqtabad 2 number</a></li>
+        </ul>
+      </div>
+      <!-- <form action="#">
+            <input type="text" placeholder="Your email" required>
+            <button type="submit">SUBSCRIBE</button>
+          </form> -->
+      <!-- From Uiverse.io by vinodjangid07 -->
+   
+
+    </div>
+    </div>
+  </section>
+
+
+  
+    
+
+</body>
+</html>

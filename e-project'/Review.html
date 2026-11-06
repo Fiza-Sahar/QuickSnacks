@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews & Feedback - QuickSnacks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="footer.css">
+  <style>
+    /* Global Styles */
+    :root {
+      --primary: #ff6600; /* Orange */
+      --primary-dark: #e65c00; 
+      --dark: #000000;
+      --light: #ffffff;
+      --gray: #555555;
+      --gray-light: #cccccc;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background-color: var(--light); /* White background */
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    /* Navbar */
+    /* .navbar {
+      background-color: #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+    }
+
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar .logo span {
+      color: orange; 
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    .navbar ul li {
+      position: relative;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      display: block;
+    }
+
+    .navbar ul li a:hover {
+      background-color: #333;
+    } */
+
+    /* Dropdown */
+    /* .navbar ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #111;
+      min-width: 180px;
+      z-index: 999;
+    }
+
+    .navbar ul li ul li a {
+      padding: 10px;
+      border-bottom: 1px solid #333;
+    }
+      .navbar ul li:hover ul {
+      display: block;
+    }
+     */
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background-color: #f8f8f8;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .page-subtitle {
+      color: #fff8f0;
+    }
+   /* Reviews Styles */
+.reviews-section {
+    padding: var(--space-6) 0;
+    background-color: white;
+}
+
+.reviews-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-8);
+}
+
+.review-card {
+    background-color: var(--neutral-50);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-4);
+    border-left: 4px solid #ffa733;   /* light orange */
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-3);
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: var(--neutral-800);
+    font-size: 1.125rem;
+}
+
+.review-recipe {
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    display: block;
+}
+
+.review-rating {
+    color: #ffa733;   /* light orange */
+    font-size: 1.125rem;
+}
+
+.review-text {
+    color: var(--neutral-600);
+    line-height: var(--line-height-normal);
+    margin-bottom: var(--space-2);
+}
+
+.review-meta {
+    font-size: 0.875rem;
+    color: var(--neutral-400);
+}
+
+.review-form-section {
+    position: sticky;
+    top: 100px;
+}
+
+.review-form-card {
+    background-color: white;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Review Form Button */
+.review-form-card button {
+    background-color: #ffa733;   /* light orange */
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.review-form-card button:hover {
+    background-color: #ffb84d;   /* lighter orange on hover */
+}
+
+    /* Reviews Section */
+    .reviews-section {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .reviews-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+
+    .review-card {
+      background: #fdfdfd;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .review-recipe {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .review-rating {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .review-text {
+      margin: 1rem 0;
+      line-height: 1.5;
+      color: black;
+
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: black;
+    }
+
+    /* Review Form */
+    .review-form-card {
+      background: white; /* White form */
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid black;
+      border-radius: var(--radius);
+      background: #fff8f0;
+      color: var(--dark);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: black;
+    }
+
+    .rating-input label {
+      color: var(--gray);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .rating-input input {
+      display: none;
+    }
+
+    .rating-input input:checked ~ label {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: orange;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+      display: inline-block;
+     }
+
+    .btn-primary:hover {
+      background:orange; 
+      }
+    
+    .h1{
+        color: rgb(255, 255, 255)
+     }
+     .h2{
+        color: black
+     }
+    
+
+/* Review Form Button */
+.review-form-card .btn-primary {
+  background-color: #ffa733;   /* Light Orange */
+  color: #000;                 /* Black text for contrast */
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.review-form-card .btn-primary:hover {
+  background-color: #ffb84d;   /* Even lighter orange on hover */
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+}
+}
+
+
+
+/* Importing Google font - Open Sans */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+/* .footer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 1280px;
+  width: 95%;
+  background: #10182F;
+  border-radius: 6px;
+}
+.footer .footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3.5rem;
+  padding: 60px;
+}
+.footer-row .footer-col h4 {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+.footer-col .links {
+  margin-top: 20px;
+}
+.footer-col .links li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+.footer-col .links li a {
+  text-decoration: none;
+  color: #bfbfbf;
+}
+.footer-col .links li a:hover {
+  color: #fff;
+}
+.footer-col p {
+  margin: 20px 0;
+  color: #bfbfbf;
+  max-width: 300px;
+}
+.footer-col form {
+  display: flex;
+  gap: 5px;
+}
+.footer-col input {
+  height: 40px;
+  border-radius: 6px;
+  background: none;
+  width: 100%;
+  outline: none;
+  border: 1px solid #7489C6 ;
+  caret-color: #fff;
+  color: #fff;
+  padding-left: 10px;
+}
+.footer-col input::placeholder {
+  color: #ccc;
+}
+ .footer-col form button {
+  background: #fff;
+  outline: none;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+.footer-col form button:hover {
+  background: #cecccc;
+}
+.footer-col .icons {
+  display: flex;
+  margin-top: 30px;
+  gap: 30px;
+  cursor: pointer;
+}
+.footer-col .icons i {
+  color: #afb6c7;
+}
+.footer-col .icons i:hover  {
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .footer {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+  }
+  .footer .footer-row {
+    padding: 20px;
+    gap: 1rem;
+  }
+  .footer-col form {
+    display: block;
+  }
+  .footer-col form :where(input, button) {
+    width: 100%;
+  }
+  .footer-col form button {
+    margin: 10px 0 0 0;
+  }
+} */
+
+/* Responsive 
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  } */
+@media (max-width: 1000px) {
+.reviews-content {
+  display: flex;
+  flex-direction: column;
+}
+}
+  </style>
+</head>
+<body>
+  <!-- navbar -->
+  <nav>
+    <!-- Logo with hover -->
+    <!-- <div class="logo-container">
+      <img src="LOGO-removebg-preview.png" alt="healing box logo" class="logo">
+      <img src="LOGO-removebg-preview.png" alt="Zoomed Logo" class="logo-popup">
+   
+       Healing<span style="color: #8ac6d1;">Box</span> -->
+    <h1 class="text-2xl font-bold text-white" style="color: white;">
+      <span style="color: orange;">Q</span>uickSnacks
+
+    </h1>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./index.html">HOME</a>
+        <!-- <div class="dropdown">
+          <a href="aboutus.html">ABOUT US</a>
+          <a href="products.html">WHAT'S INSIDE THE BOX</a>
+          <a href="supportjourney.html">SUPPORT JOURNEY</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+            <a href="#">CATEGORIES</a>
+        <div class="dropdown">
+          <a href="healthysnacks.html">HEALTHY SNACKS</a>
+
+          <a href="./snacksforkids.html">SNACKS FOR KIDS</a>
+          <a href="easyonstomach.html">EASY ON STOMACH</a>
+          <a href="Smoothies.html">SMOOTHIES</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./Review.html">REVIEWS</a>
+        <!-- <div class="dropdown">
+          <a href="contactus.html">CONTACT</a>
+          <a href="FAQS.html">FAQ'S</a>
+          <a href="blog.html">BLOGS</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./About_us.html">ABOUT US</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./GALLERY012.HTML">GALLERY</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./contact.html">CONTACT</a>
+
+      </li>
+
+
+    </ul>
+
+    <!-- Right icons -->
+    <div class="right-icons">
+      <a href="cart.html"><img src="https://cdn-icons-png.flaticon.com/128/1170/1170678.png" alt="Cart" /></a>
+      <a href="login.html"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077063.png" alt="Login" /></a>
+    </div>
+  </nav>
+  <script>
+    // Hamburger toggle
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Current page underline
+    const currentPath = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll(".nav-links a, .dropdown a");
+
+    links.forEach(link => {
+      const linkPath = link.getAttribute("href");
+
+      if (linkPath === currentPath) {
+        link.classList.add("active");
+
+        // Agar dropdown ke andar hai to parent nav-item bhi highlight karo
+        const parentItem = link.closest(".nav-item");
+        if (parentItem) {
+          parentItem.querySelector("a").classList.add("active");
+        }
+      }
+
+      // Mobile: click karne ke baad menu close ho jaye
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    // Mobile dropdown toggle
+    function toggleDropdown(item) {
+      if (window.innerWidth <= 768) {
+        item.classList.toggle("open");
+      }
+    }
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+  </script>
+  
+  <!-- Page Header -->
+  <!-- Page Header -->
+<section class="page-header" style="background: url(./assests/images/reviewbanner.png)no-repeat center center/cover; height: 250px;">
+    <div class="container">
+      <h2 style="color: rgb(0, 0, 0); font-size: 70px ; padding: 10px; border-radius: 5px;  font-size: 2.75rem;
+    font-weight: 700;     text-shadow: 0 2px 10px orange;">Reviews</h2>
+      <!-- <p style="color: whitesmoke;"></p> -->
+        <p class="page-subtitle">See what our community says about their favorite QuickSnacks recipes</p>
+    </div>
+       
+
+
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <div class="reviews-content">
+      <!-- Review List -->
+      <div class="reviews-list">
+        <h2 class="h2">Community Reviews</h2>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div>
+              <span class="reviewer-name">Emma Thompson</span>
+              <span class="review-recipe">Chocolate Energy Balls</span>
+            </div>
+            <span class="review-rating">★★★★★</span>
+          </div>
+          <p class="review-text">These energy balls are amazing! My kids love them after school and I feel great knowing they're healthy.</p>
+          <div class="review-meta">2 days ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div>
+              <span class="reviewer-name">David Chen</span>
+              <span class="review-recipe">Green Goddess Smoothie</span>
+            </div>
+            <span class="review-rating">★★★★★</span>
+          </div>
+          <p class="review-text">I was skeptical, but this smoothie tastes great and gives me energy every morning.</p>
+          <div class="review-meta">5 days ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div>
+              <span class="reviewer-name">Maria Rodriguez</span>
+              <span class="review-recipe">Hidden Veggie Muffins</span>
+            </div>
+            <span class="review-rating">★★★★★</span>
+          </div>
+          <p class="review-text">My picky eater finally loves veggies! These muffins are soft, tasty, and freeze well.</p>
+          <div class="review-meta">1 week ago</div>
+        </div>
+      </div>
+
+      <!-- Review Form -->
+      <div class="review-form-section">
+        <div class="review-form-card">
+          <h2>Share Your Experience</h2>
+          <form class="review-form">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Recipe</label>
+              <select class="form-select">
+                <option value="">Select a recipe</option>
+                <option>Chocolate Energy Balls</option>
+                <option>Green Goddess Smoothie</option>
+                <option>Crispy Veggie Chips</option>
+                <option>Banana Cookies</option>
+                <option>Trail Mix</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Rating</label>
+              <div class="rating-input">
+                <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Review</label>
+              <textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <section class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <h2 style="color: white;"><span style="color: orange;">Q</span>uickSnacks</h2>
+        <p style="color: white;">QuickSnacks – Tasty bites for kids, wholesome treats for adults.
+One brand, snacks for every age and every craving.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="About_us.html">About Us</a></li>
+          <li><a href="Review.html">Reviews</a></li>
+          <li><a href="./GALLERY012.HTML">Gallery</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="links">
+          <li><a href="healthysnacks.html">Healthy Snacks</a></li>
+          <li><a href="./snacksforkids.html">Snacks For Kids</a></li>
+          <li><a href="easyonstomach.html">Easy On Stomach</a></li>
+          <li><a href="Smoothies.html">Smoothies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul class="links">
+          <li><a href="#">📞+92 0314 022 4242</a></li>
+          <li><a href="#">📧Quicksnacks@service.com</a></li>
+          <li><a href="#">📍Liaqtabad 2 number</a></li>
+        </ul>
+      </div>
+      <!-- <form action="#">
+            <input type="text" placeholder="Your email" required>
+            <button type="submit">SUBSCRIBE</button>
+          </form> -->
+      <!-- From Uiverse.io by vinodjangid07 -->
+     
+
+    </div>
+    </div>
+  </section>
+
+</body>
+</html>

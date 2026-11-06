@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Sweet Treats Bakery</title>
+  <link rel="stylesheet" href="./assests/categories.css">
+  <link rel="stylesheet" href="./assests/style.css">
+  <link rel="stylesheet" href="./nav.css">
+  <link rel="stylesheet" href="./footer.css">
+  <link rel="stylesheet" href="./gallery.css">
+  <style>
+    /* From Uiverse.io by vinodjangid07 */
+    .card {
+      width: fit-content;
+      height: fit-content;
+      background-color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 25px;
+      gap: 20px;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.055);
+        display: flex;          /* aligns children in a row */
+  flex-direction: row;    /* ensures horizontal layout */
+  justify-content: center; /* optional: centers them */
+  gap: 10px;              /* spacing between icons */
+  margin-left: 900px;
+  margin-top: -100px;
+}
+
+    
+
+    /* for all social containers*/
+    .socialContainer {
+      width: 52px;
+      height: 52px;
+      background-color: rgb(44, 44, 44);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition-duration: .3s;
+     
+
+    }
+
+    /* instagram*/
+    .containerOne:hover {
+      background-color: #d62976;
+      transition-duration: .3s;
+    }
+
+    /* twitter*/
+    .containerTwo:hover {
+      background-color: #00acee;
+      transition-duration: .3s;
+    }
+
+    /* linkdin*/
+    .containerThree:hover {
+      background-color: #0072b1;
+      transition-duration: .3s;
+    }
+
+    /* Whatsapp*/
+    .containerFour:hover {
+      background-color: #128C7E;
+      transition-duration: .3s;
+    }
+
+    .socialContainer:active {
+      transform: scale(0.9);
+      transition-duration: .3s;
+    }
+
+    .socialSvg {
+      width: 17px;
+    }
+
+    .socialSvg path {
+      fill: rgb(255, 255, 255);
+    }
+
+    .socialContainer:hover .socialSvg {
+      animation: slide-in-top 0.3s both;
+    }
+
+    @keyframes slide-in-top {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- navbar -->
+  <nav>
+    <!-- Logo with hover -->
+    <!-- <div class="logo-container">
+      <img src="LOGO-removebg-preview.png" alt="healing box logo" class="logo">
+      <img src="LOGO-removebg-preview.png" alt="Zoomed Logo" class="logo-popup">
+   
+       Healing<span style="color: #8ac6d1;">Box</span> -->
+    <h1 class="text-2xl font-bold text-white" style="color: white;">
+      <span style="color: orange;">Q</span>uickSnacks
+
+    </h1>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./index.html">HOME</a>
+        <!-- <div class="dropdown">
+          <a href="aboutus.html">ABOUT US</a>
+          <a href="products.html">WHAT'S INSIDE THE BOX</a>
+          <a href="supportjourney.html">SUPPORT JOURNEY</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+            <a href="#">CATEGORIES</a>
+        <div class="dropdown">
+          <a href="healthysnacks.html">HEALTHY SNACKS</a>
+
+          <a href="./snacksforkids.html">SNACKS FOR KIDS</a>
+          <a href="easyonstomach.html">EASY ON STOMACH</a>
+          <a href="Smoothies.html">SMOOTHIES</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./Review.html">REVIEWS</a>
+        <!-- <div class="dropdown">
+          <a href="contactus.html">CONTACT</a>
+          <a href="FAQS.html">FAQ'S</a>
+          <a href="blog.html">BLOGS</a>
+        </div> -->
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./About_us.html">ABOUT US</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./GALLERY012.HTML">GALLERY</a>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="./contact.html">CONTACT</a>
+
+      </li>
+
+
+    </ul>
+
+    <!-- Right icons -->
+    <div class="right-icons">
+      <a href="cart.html"><img src="https://cdn-icons-png.flaticon.com/128/1170/1170678.png" alt="Cart" /></a>
+      <a href="login.html"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077063.png" alt="Login" /></a>
+    </div>
+  </nav>
+  <script>
+    // Hamburger toggle
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Current page underline
+    const currentPath = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll(".nav-links a, .dropdown a");
+
+    links.forEach(link => {
+      const linkPath = link.getAttribute("href");
+
+      if (linkPath === currentPath) {
+        link.classList.add("active");
+
+        // Agar dropdown ke andar hai to parent nav-item bhi highlight karo
+        const parentItem = link.closest(".nav-item");
+        if (parentItem) {
+          parentItem.querySelector("a").classList.add("active");
+        }
+      }
+
+      // Mobile: click karne ke baad menu close ho jaye
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    // Mobile dropdown toggle
+    function toggleDropdown(item) {
+      if (window.innerWidth <= 768) {
+        item.classList.toggle("open");
+      }
+    }
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+  </script>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1 style="text-shadow: 0 2px 10px orange;" class="page-title sty" >Recipe Gallery</h1>
+        <p class="page-subtitle">Visual inspiration from our community of passionate snack makers</p>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="container">
+        <div class="gallery-filter">
+          <h3>Filter by Category</h3>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="healthy">Healthy</button>
+            <button class="filter-btn" data-filter="kids">Kids</button>
+            <button class="filter-btn" data-filter="easy">Easy on Stomach</button>
+            <button class="filter-btn" data-filter="smoothies">Smoothies</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-category="healthy">
+            <img src="./assests/images/energyballs.jpg" alt="Chocolate energy balls on wooden board" />
+            <div class="gallery-overlay">
+              <h4>Chocolate Energy Balls</h4>
+              <p>By Sarah M.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="smoothies">
+            <img src="./assests/images/GreenSmoothie,jpg.jpg" alt="Green smoothie in glass with straw" />
+            <div class="gallery-overlay">
+              <h4>Green Goddess Smoothie</h4>
+              <p>By Mike R.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="kids">
+            <img src="./assests/images/Fruit-Kabobs-DIY-Fruit-Bouquet-square.jpg" alt="Colorful fruit kabobs" />
+            <div class="gallery-overlay">
+              <h4>Rainbow Fruit Kabobs</h4>
+              <p>By Emma T.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="healthy">
+            <img src="./assests/images/crispyveggies.jpg" alt="Homemade veggie chips" />
+            <div class="gallery-overlay">
+              <h4>Crispy Veggie Chips</h4>
+              <p>By David C.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="smoothies">
+            <img src="./assests/images/berryblast.jpg" alt="Berry smoothie bowl" />
+            <div class="gallery-overlay">
+              <h4>Berry Blast Smoothie Bowl</h4>
+              <p>By Lisa K.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="kids">
+            <img src="./assests/images/bananacookies.jpg" alt="Banana oat cookies" />
+            <div class="gallery-overlay">
+              <h4>3-Ingredient Banana Cookies</h4>
+              <p>By Maria R.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="easy">
+            <img src="./assests/images/ricecrackers.jpg" alt="Rice crackers with toppings" />
+            <div class="gallery-overlay">
+              <h4>Homemade Rice Crackers</h4>
+              <p>By Alex K.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="healthy">
+            <img src="./assests/images/superfood.jpg" alt="Trail mix in bowl" />
+            <div class="gallery-overlay">
+              <h4>Superfood Trail Mix</h4>
+              <p>By Rachel G.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="smoothies">
+            <img src="./assests/images/Paradise.jpg" alt="Tropical smoothie" />
+            <div class="gallery-overlay">
+              <h4>Tropical Paradise Smoothie</h4>
+              <p>By James W.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Section -->
+        <div class="videos-section mt-6">
+          <h2 style= "text-shadow: 0 2px 10px orange; background-color : #fff8f0 " class="section-title">Recipe Videos</h2>
+          <div class="videos-grid">
+            <div class="video-item">
+              <video controls>
+                <source src="./assests/images/1stvideo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="video-info">
+                <h4>Making Energy Balls</h4>
+                <p>Step-by-step guide to perfect energy balls</p>
+              </div>
+            </div>
+            <div class="video-item">
+              <video controls>
+                <source src="./assests/images/2ndvideo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="video-info">
+                <h4>Smoothie Techniques</h4>
+                <p>Tips for the perfect smoothie texture</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <section class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <h2 style="color: white;"><span style="color: orange;">Q</span>uickSnacks</h2>
+        <p style="color: white;">QuickSnacks – Tasty bites for kids, wholesome treats for adults.
+One brand, snacks for every age and every craving.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="About_us.html">About Us</a></li>
+          <li><a href="Review.html">Reviews</a></li>
+          <li><a href="./GALLERY012.HTML">Gallery</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="links">
+          <li><a href="healthysnacks.html">Healthy Snacks</a></li>
+          <li><a href="./snacksforkids.html">Snacks For Kids</a></li>
+          <li><a href="easyonstomach.html">Easy On Stomach</a></li>
+          <li><a href="Smoothies.html">Smoothies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul class="links">
+          <li><a href="#">📞+92 0314 022 4242</a></li>
+          <li><a href="#">📧Quicksnacks@service.com</a></li>
+          <li><a href="#">📍Liaqtabad 2 number</a></li>
+        </ul>
+      </div>
+      <!-- <form action="#">
+            <input type="text" placeholder="Your email" required>
+            <button type="submit">SUBSCRIBE</button>
+          </form> -->
+      <!-- From Uiverse.io by vinodjangid07 -->
+      
+
+    </div>
+    </div>
+  </section>
+
+
+
+
+</body>
+
+</html>
